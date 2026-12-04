@@ -42,10 +42,28 @@ Deals created 7–90 days ago, not lost or expired. Checks go by attachment file
 - Run 2026-12-04: 3,728 deals checked, **1,025 red flags**. Breakdown: No files 624,
   No REG 216, No DMV Paperwork 182, No REG + No DMV Paperwork 3.
 - WorkDrive: QAT team folder (`ryeue53dd25d42f484f9ba78b76981f5ba71a`) → new folder
-  **Missing Deal Files** (`0eynfe7e1a0d0082348fba22b193983d736c1`) →
-  `Missing Deal Files - Red Flags.xlsx` (`0eynf599d7ec22763444f87c0625afb5df3d0`), opens in Zoho Sheet.
+  **Missing Deal Files** (`0eynfe7e1a0d0082348fba22b193983d736c1`) → native Zoho Sheet
+  **Missing Deal Files - Red Flags** (`0eynf7980ba46d0df47d893aff801e70fcd9a`,
+  https://sheet.zoho.com/sheet/open/0eynf7980ba46d0df47d893aff801e70fcd9a).
   Columns: VIN | Date Issued | Status (dropdown, default "Not Started"; also "Pending - Notes",
   "Completed") | What's Missing | Notes | Service | CRM Link.
+
+### Native Zoho Sheet, not .xlsx (fixed same day, Uni's request)
+
+The first upload went to WorkDrive as an `.xlsx`. Uni wanted a native Zoho Sheet, and the
+Status dropdown didn't show in Zoho's xlsx view. Fix: import the script's .xlsx through the
+**Zoho Sheet API**, which converts it to a native workbook and keeps the openpyxl data
+validation (checked by downloading it back: `C2:C1526` list rule intact).
+
+- Endpoint: `POST https://sheet.zoho.com/api/v2/upload?method=workbook.upload&workbook_name=…`
+  (multipart `file`). `/api/v2/workbook/upload` returns "method not supported".
+- Token: `ZOHO_CODEX_WORKDRIVE_REFRESH_TOKEN` (master.env, with `ZOHO_CLIENT_ID/SECRET`) is the
+  only saved token with a ZohoSheet scope. The workbook lands in Uni's My Folder; move it with a
+  WorkDrive `PATCH /files/{id}` setting `parent_id`.
+- The Zoho MCP endpoint (monthly-tax-tracker config) has no data-validation tool and its
+  `workbook.upload` rejects base64/WorkDrive-URL files, so it can't do this.
+- The old .xlsx (`0eynf599…`) was moved to WorkDrive trash. Ticket #25377's link was switched to
+  the native sheet.
 - Desk: Internal ticket #25377 (`561223000023133118`), assigned to Heydy Oviedo
   (`561223000022392001`); department set first, assignee in a separate PATCH.
 
