@@ -62,6 +62,10 @@ validation (checked by downloading it back: `C2:C1526` list rule intact).
   WorkDrive `PATCH /files/{id}` setting `parent_id`.
 - The Zoho MCP endpoint (monthly-tax-tracker config) has no data-validation tool and its
   `workbook.upload` rejects base64/WorkDrive-URL files, so it can't do this.
+- **Correction (same day): the dropdown did NOT work in the Zoho Sheet UI**, even though the
+  rule shows up when the sheet is downloaded as xlsx. Uni set it up by hand. Lesson: don't rely
+  on xlsx data validation surviving into Zoho Sheet. There's no API for it either, so set
+  dropdowns in the UI (Data → Data Validation → List).
 - The old .xlsx (`0eynf599…`) was moved to WorkDrive trash. Ticket #25377's link was switched to
   the native sheet.
 - Desk: Internal ticket #25377 (`561223000023133118`), assigned to Heydy Oviedo
